@@ -12,9 +12,9 @@
     "format": "biome format --write ."
   },
   "dependencies": {
-    "@matra/core": "0.3.1-site.4",
-    "@matra/html": "0.3.1-site.0",
-    "@matra/site-generation": "0.1.0-site.5",
+    "@matra/core": "0.3.1",
+    "@matra/html": "0.3.1",
+    "@matra/site-generation": "0.1.0",
     "js-yaml": "5.5.0"
   },
   "devDependencies": {

@@ -21,7 +21,7 @@ npm run serve
 
 作例は`content.title`を`h1`で使い、JavaScript関数`content.pageTitle`でサイト名を付けて`title`に使います。静的データの共有ではなく関数を渡すことで、`.js.part`を使う理由を示します。関数はbuild時に実行し、生成ページには含めません。
 
-最新のCore・site-generation prereleaseは、literate文書内のnamed ESM module fence、fence間import、Python fenceに対応します。サイトのpage/layoutはsite rootから準備済み依存を解決し、build時の作例はrepository rootを指定します。共通helperやbuild時データ処理を分割・再利用できますが、現状のサイトのpage data記述がそれだけで短くなるわけではありません。Python実行は同梱Pyodideを使い、security sandboxではありません。
+Core 0.3.1・site-generation 0.1.0は、literate文書内のnamed ESM module fence、fence間import、Python fenceに対応します。サイトのpage/layoutはsite rootから準備済み依存を解決し、build時の作例はrepository rootを指定します。共通helperやbuild時データ処理を分割・再利用できますが、現状のサイトのpage data記述がそれだけで短くなるわけではありません。Python実行は同梱Pyodideを使い、security sandboxではありません。
 
 `generateSite()`にはpage dataとMatra sourceをJavaScript objectとして渡せるため、中間ファイルとしてMarkdown front matterを生成する必要はありません。previewでは各ページに記述したYAML front matterを読み、そのままAPIへ渡します。site-generation componentは`site.components`で指定した`.matra` sourceからcompileし、pageとlayoutに渡します。`fn Card(props, children) { ... }`を`Card({ title: "見出し" }, [p { "本文" }])`として呼び出せます。通常のHTMLへ展開され、FrontMatterやShadow DOMは不要です。previewではpageとlayoutの両方で利用例を確認できます。
 
@@ -70,7 +70,7 @@ GitHub Pagesは`production`からのみデプロイします。検証済みcommi
 
 ## 対応範囲
 
-website buildは`@matra/core@0.3.1-site.4`、`@matra/site-generation@0.1.0-site.5`、`@matra/html@0.3.1-site.0`のprereleaseを使います。prereleaseは試験利用向けで、安定版のサポートを示しません。literate APIはNode.js 22/24向けで、利用時のRust・隣接checkout・compilerの追加downloadは不要です。生成後のサイトは静的HTML/CSSとPlayground・限定デモ用のclient/Worker assetです。
+website buildは`@matra/core@0.3.1`、`@matra/site-generation@0.1.0`、`@matra/html@0.3.1`を使います。literate APIは引き続き実験的なNode.js 22/24向けAPIで、利用時のRust・隣接checkout・compilerの追加downloadは不要です。生成後のサイトは静的HTML/CSSとPlayground・限定デモ用のclient/Worker assetです。
 
 `dist/.matra-site-manifest.json`に生成したページとアセットを記録し、build間で保持します。buildは`dist/`全体を削除せず、不要になった一覧内のファイルだけを削除し、一覧外のファイルは保持します。build失敗時は旧出力と生成一覧を維持します。一覧のない既存`dist/`から移行するときは、古い`app.css`など不要な旧出力を手動で確認・整理してください。新しいcheckoutからのbuildでは新しい出力先だけを生成します。
 
@@ -78,7 +78,7 @@ website buildは`@matra/core@0.3.1-site.4`、`@matra/site-generation@0.1.0-site.
 
 `/examples/`と`/en/examples/`には、円の個数・半径を変えるSVGデモと、係数a・入力xを変えるMathMLの`a × x²`デモがあります。固定のMatra文書に範囲・刻み幅を検証した数値を渡し、Core browser APIとHTML rendererで表示と実行ソースを更新します。任意コードは受け付けず、Workerではなくメインスレッドで実行します。初期結果はbuildで生成するため、JavaScript無効時も閲覧できます（操作は無効）。
 
-これらはCore/HTML v0.3.0による文書構造とブラウザ標準SVG・MathMLのデモです。専用の`@matra/graphics`・`@matra/math` APIの対応、記号計算、数学的同値性を示すものではありません。数値計算はCoreの基本算術を使います。デモの定義と検証・生成処理は`src/demos/render.mjs`、日英の案内は`src/content/pages.mjs`にあります。`npm test`で入力範囲、出力、日英ページ、base pathを検証します。
+これらはCore/HTML v0.3.1による文書構造とブラウザ標準SVG・MathMLのデモです。専用の`@matra/graphics`・`@matra/math` APIの対応、記号計算、数学的同値性を示すものではありません。数値計算はCoreの基本算術を使います。デモの定義と検証・生成処理は`src/demos/render.mjs`、日英の案内は`src/content/pages.mjs`にあります。`npm test`で入力範囲、出力、日英ページ、base pathを検証します。
 
 `/play/`と`/en/play/`ではHTML mode限定のbrowser Playgroundを提供します。Core browser APIとHTML rendererをWorker内でbundleし、明示的なRun、手動停止、10秒timeout、構文・実行error表示、sandboxed iframe previewを実装しています。
 

@@ -1,8 +1,8 @@
 const github = "https://github.com/matralang/matra"
 const spec = `${github}/blob/develop/spec`
-const cliRelease = "https://www.npmjs.com/package/@matra/cli/v/0.3.2-alpha.3"
-const install = "npm install --save-exact @matra/core@0.3.0 @matra/html@0.3.0"
-const cliInstall = "npm install --global @matra/cli@0.3.2-alpha.3"
+const cliRelease = "https://www.npmjs.com/package/@matra/cli/v/0.3.2"
+const install = "npm install --save-exact @matra/core@0.3.1 @matra/html@0.3.1"
+const cliInstall = "npm install --global @matra/cli@0.3.2"
 
 const locales = {
   ja: {
@@ -121,7 +121,7 @@ const homeJa = {
     { href: "/spec/", label: "仕様を読む", className: "button secondary" },
     { href: "/play/", label: "Playground", className: "button secondary" },
   ],
-  releaseNote: "Core v0.3.0 / HTML v0.3.0。Node.js向けの実験版です。",
+  releaseNote: "Core v0.3.1 / HTML v0.3.1。Node.js向けの実験版です。",
   quickInstall: {
     status: "実験版CLI。Node.js 22/24とnpmが必要です。",
     command: cliInstall,
@@ -154,7 +154,7 @@ const homeEn = {
     { href: "/en/spec/", label: "Read the specs", className: "button secondary" },
     { href: "/en/play/", label: "Playground", className: "button secondary" },
   ],
-  releaseNote: "Core v0.3.0 / HTML v0.3.0, experimental releases for Node.js.",
+  releaseNote: "Core v0.3.1 / HTML v0.3.1, experimental releases for Node.js.",
   quickInstall: {
     status: "Experimental CLI. Requires Node.js 22/24 and npm.",
     command: cliInstall,
@@ -250,7 +250,7 @@ const examplesJa = {
   demosEnabled: true,
   demosTitle: "値を変えて、図と数式を見る。",
   demosDescription: "スライダーや入力欄を操作すると、固定のMatra文書を再実行し、表示とソースを更新します。",
-  demosScope: "Core/HTML v0.3.0の文書APIから、ブラウザ標準のSVG・MathMLを生成します。専用の@matra/graphics・@matra/math APIや数式の記号計算ではありません。任意コードの実行や外部module importは提供しません。",
+  demosScope: "Core/HTML v0.3.1の文書APIから、ブラウザ標準のSVG・MathMLを生成します。専用の@matra/graphics・@matra/math APIや数式の記号計算ではありません。任意コードの実行や外部module importは提供しません。",
   demosInitialStatus: "初期結果を表示しています。操作にはJavaScriptを有効にしてください。",
   demosSourceLabel: "実行したMatraソースを見る",
   demoCopy: {
@@ -297,7 +297,7 @@ const examplesEn = {
   demosEnabled: true,
   demosTitle: "Change a value. See the picture and equation.",
   demosDescription: "Sliders and inputs re-run fixed Matra documents, updating both the preview and source.",
-  demosScope: "The Core/HTML v0.3.0 document APIs generate browser-native SVG and MathML. These are not the dedicated @matra/graphics or @matra/math APIs, nor symbolic computation. Arbitrary code execution and external module imports are not provided.",
+  demosScope: "The Core/HTML v0.3.1 document APIs generate browser-native SVG and MathML. These are not the dedicated @matra/graphics or @matra/math APIs, nor symbolic computation. Arbitrary code execution and external module imports are not provided.",
   demosInitialStatus: "Showing the initial result. Enable JavaScript to use the controls.",
   demosSourceLabel: "View the executed Matra source",
   demoCopy: {
@@ -554,7 +554,7 @@ const packagesCopy = (locale) => locale === "ja"
       heading: "公開packageと検証範囲。",
       intro: "このwebsiteのページ本体はMatra templateとpage dataで構成し、@matra/coreで評価、@matra/site-generationで全routeを生成、@matra/htmlでHTML化します。@matra/cliは新規projectの作成・build・previewに使います。下の例は暫定APIを含むため、各packageのversionとrelease記録を確認してください。",
       actions: [{ href: "/docs/", label: "導入する", className: "button primary" }, { href: `${github}/tree/develop/packages`, label: "全packageを見る", className: "button secondary" }],
-      releaseNote: "Core 0.3.1-site.4 / HTML 0.3.1-site.0 / CLI 0.3.2-alpha.3 / site-generation 0.1.0-site.5。互換性・APIは暫定です。",
+      releaseNote: "Core 0.3.1 / HTML 0.3.1 / CLI 0.3.2 / site-generation 0.1.0。互換性・APIは暫定です。",
       sampleEyebrow: "検証対象",
       sampleTitle: "websiteのbuildを再現する依存",
       sampleDescription: "各packageの役割と、最小限の利用例を確認できます。",
@@ -574,7 +574,7 @@ const packagesCopy = (locale) => locale === "ja"
       heading: "Published packages and verification scope.",
       intro: "This website's page bodies are Matra templates composed with page data, evaluated by @matra/core, generated across routes by @matra/site-generation, and rendered as HTML by @matra/html. The @matra/cli creates, builds, and previews starter projects. The examples below include provisional APIs; check each package's version and release notes.",
       actions: [{ href: "/en/docs/", label: "Get started", className: "button primary" }, { href: `${github}/tree/develop/packages`, label: "Browse all packages", className: "button secondary" }],
-      releaseNote: "Examples use Core 0.3.1-site.4, HTML 0.3.1-site.0, CLI 0.3.2-alpha.3, and site-generation 0.1.0-site.5; compatibility and APIs are provisional.",
+      releaseNote: "Examples use Core 0.3.1, HTML 0.3.1, CLI 0.3.2, and site-generation 0.1.0; compatibility and APIs are provisional.",
       sampleEyebrow: "Verification target",
       sampleTitle: "Dependencies used by the website build",
       sampleDescription: "Review each package's role and a minimal usage example.",

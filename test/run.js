@@ -155,7 +155,7 @@ for (const [home, status, link] of [
   [englishIndex, "Experimental CLI", "/en/docs/#get-started"],
 ]) {
   assert.ok(home.includes(status))
-  assert.ok(home.includes("<code>npm install --global @matra/cli@0.3.2-alpha.3</code>"))
+  assert.ok(home.includes("<code>npm install --global @matra/cli@0.3.2</code>"))
   assert.ok(home.includes(`href="${link}"`))
 }
 for (const [file, status] of [
@@ -165,7 +165,7 @@ for (const [file, status] of [
   const docs = await readPage(file)
   assert.ok(docs.includes('id="get-started"'))
   assert.ok(docs.includes(status))
-  assert.ok(docs.includes("npm install --global @matra/cli@0.3.2-alpha.3"))
+  assert.ok(docs.includes("npm install --global @matra/cli@0.3.2"))
   assert.ok(docs.includes("matra init hello"))
   assert.ok(docs.includes("matra dev"))
 }
@@ -337,18 +337,18 @@ for (const page of [dataModel, englishDataModel, astSpec, englishAstSpec, gramma
   assert.doesNotMatch(page, /class="showcase-grid"/)
 }
 for (const page of [index, englishIndex]) {
-  assert.match(page, /Core v0\.3\.0 \/ HTML v0\.3\.0/)
+  assert.match(page, /Core v0\.3\.1 \/ HTML v0\.3\.1/)
 }
 for (const locale of ["", "en/"]) {
   const examples = await readPage(`${locale}examples/index.html`)
   const packages = await readPage(`${locale}packages/index.html`)
-  assert.match(examples, /npm install --save-exact @matra\/core@0\.3\.0 @matra\/html@0\.3\.0/)
+  assert.match(examples, /npm install --save-exact @matra\/core@0\.3\.1 @matra\/html@0\.3\.1/)
   assert.match(packages, /@matra\/core/)
   assert.match(packages, /@matra\/cli/)
   assert.match(packages, /@matra\/site-generation/)
   assert.match(packages, /@matra\/html/)
-  assert.match(packages, /0\.3\.2-alpha\.3/)
-  assert.match(packages, /0\.1\.0-site\.5/)
+  assert.match(packages, /CLI 0\.3\.2/)
+  assert.match(packages, /site-generation 0\.1\.0/)
   assert.match(packages, /provisional|暫定/)
 }
 for (const file of await htmlFiles(path.join(root, "dist"))) {

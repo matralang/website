@@ -21,7 +21,7 @@ Source/output panels display the complete `src/content/example.md` beside its ac
 
 The example shares `content.title` with `h1` and calls the JavaScript `content.pageTitle` function to append the site name for `title`. Passing a function, rather than merely sharing static data, demonstrates why `.js.part` is used. The function runs during the build, not in the generated page.
 
-The latest Core and site-generation prereleases support named ESM module fences, imports between fences, and Python fences in literate documents. Site pages and layouts resolve prepared dependencies from the site root; the build-time example uses the repository root. This enables reusable helpers and richer build-time data processing, but does not reduce the current site's page-data boilerplate by itself. Python execution uses bundled Pyodide and is not a security sandbox.
+Core 0.3.1 and site-generation 0.1.0 support named ESM module fences, imports between fences, and Python fences in literate documents. Site pages and layouts resolve prepared dependencies from the site root; the build-time example uses the repository root. This enables reusable helpers and richer build-time data processing, but does not reduce the current site's page-data boilerplate by itself. Python execution uses bundled Pyodide and is not a security sandbox.
 
 `generateSite()` accepts page data and Matra source as JavaScript objects, so the build does not need to generate Markdown front matter as an intermediate file. The preview instead reads each page's authored YAML front matter and passes it directly to the API. Site-generation components are compiled from `.matra` sources in `site.components` and passed to pages and layouts. A component such as `fn Card(props, children) { ... }` can be called with `Card({ title: "Heading" }, [p { "Body" }])`; it expands to ordinary HTML without FrontMatter or Shadow DOM. The preview exercises this in both its page and layout.
 
@@ -71,7 +71,7 @@ GitHub Pages deploys only from `production`. Push the verified commit to `produc
 
 ## Scope
 
-The website build uses the prereleases `@matra/core@0.3.1-site.4`, `@matra/site-generation@0.1.0-site.5`, and `@matra/html@0.3.1-site.0`. These versions are for trial use, not stable support. The literate API targets Node.js 22/24 and does not require Rust, a neighboring checkout, or an additional compiler download at runtime. The generated site is static HTML/CSS plus client/Worker assets for the Playground and focused demos.
+The website build uses `@matra/core@0.3.1`, `@matra/site-generation@0.1.0`, and `@matra/html@0.3.1`. The literate API remains experimental, targets Node.js 22/24, and does not require Rust, a neighboring checkout, or an additional compiler download at runtime. The generated site is static HTML/CSS plus client/Worker assets for the Playground and focused demos.
 
 `dist/.matra-site-manifest.json` tracks generated pages and assets between builds. The build does not delete `dist/`: the generator removes only obsolete managed files and preserves files outside the manifest. Failed builds preserve the previous published output and manifest. When migrating an existing `dist/` without a manifest, review and remove obsolete old outputs such as `app.css` manually; a fresh checkout generates only the new output paths.
 
@@ -79,7 +79,7 @@ Dependency audit warnings remain unresolved and are not cleared by this migratio
 
 `/examples/` and `/en/examples/` include an SVG demo with circle count/radius controls and a MathML `a × x²` demo with coefficient a/input x controls. Numeric inputs are checked for range and step before being passed into fixed Matra documents. The Core browser API and HTML renderer update both the preview and executed source. Arbitrary code is not accepted; execution runs on the main thread, not in a Worker. Initial results are generated at build time and remain visible without JavaScript (controls are disabled).
 
-These demonstrate Core/HTML v0.3.0 document structure and browser-native SVG/MathML, not dedicated `@matra/graphics`/`@matra/math` API support, symbolic computation, or mathematical equivalence. Numeric calculation uses Core's basic arithmetic. Demo definitions, validation, and rendering live in `src/demos/render.mjs`; bilingual copy lives in `src/content/pages.mjs`. `npm test` verifies input bounds, output, bilingual pages, and base paths.
+These demonstrate Core/HTML v0.3.1 document structure and browser-native SVG/MathML, not dedicated `@matra/graphics`/`@matra/math` API support, symbolic computation, or mathematical equivalence. Numeric calculation uses Core's basic arithmetic. Demo definitions, validation, and rendering live in `src/demos/render.mjs`; bilingual copy lives in `src/content/pages.mjs`. `npm test` verifies input bounds, output, bilingual pages, and base paths.
 
 `/play/` and `/en/play/` provide an HTML-only browser Playground prototype. It bundles the Core browser API and HTML renderer into a Worker, with explicit Run, manual stop, a 10-second timeout, syntax/runtime error display, and a sandboxed iframe preview.
 

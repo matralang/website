@@ -44,7 +44,7 @@ html(lang="en") {
       id: "cli",
       name: "@matra/cli",
       description: "Create and preview a starter project with the experimental CLI.",
-      example: "npm install --global @matra/cli@0.3.2-alpha.3\nmatra init hello\ncd hello && matra dev"
+      example: "npm install --global @matra/cli@0.3.2\nmatra init hello\ncd hello && matra dev"
     },
     {
       id: "core",
