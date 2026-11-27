@@ -84,4 +84,8 @@ website buildは`@matra/core@0.3.1`、`@matra/site-generation@0.1.0`、`@matra/h
 
 Integrated Chromiumでの代表計測はclient 3,374 bytes（gzip 1,464 bytes）、Worker 17,588 bytes（gzip 5,722 bytes）です。短い作例の初回応答は25 ms、続く4回は16–18 msでした。これはローカル環境での測定値であり、性能保証ではありません。
 
-Playgroundは実験的な試作で、SVG・Math・JavaScript module import、copy/download、汎用security sandboxは提供しません。Worker終了とiframe sandboxは悪意あるsourceの隔離保証ではありません。信頼できないsourceや機密情報を含む入力は実行しないでください。`@matra/core/experimental/literate`もNode.js向けで、OS sandboxやtimeout保証はありません。
+HTML出力中のSVG nodeは`svg`、`g`、`circle`、`ellipse`、`rect`、`line`、`polyline`、`polygon`、`path`、`title`、`desc`と、限定された図形・描画・変形・アクセシビリティ属性に対応します。未対応の要素・属性・値はエラーになり、リンク・style・外部resourceには対応しません。PlaywrightのChromiumを用意し（`npx playwright install chromium`）、`npm run test:browser`でpreviewを検証できます。
+
+許可する属性は`width`、`height`、`viewBox`、`x`、`y`、`cx`、`cy`、`r`、`rx`、`ry`、`x1`、`x2`、`y1`、`y2`、`points`、`d`、`fill`、`stroke`、`stroke-width`、`opacity`、`fill-opacity`、`stroke-opacity`、`transform`、`role`、`aria-label`です。図形の数値は単位なし、色は名前または16進数で指定します。SVG検証をmarkupで回避できないよう、HTMLの名前を検査し、comment中の`>`とscript中の`<`・子要素を禁止します。
+
+Playgroundは実験的な試作で、Math・JavaScript module import、copy/download、汎用security sandboxは提供しません。Worker終了とiframe sandboxは悪意あるsourceの隔離保証ではありません。信頼できないsourceや機密情報を含む入力は実行しないでください。`@matra/core/experimental/literate`もNode.js向けで、OS sandboxやtimeout保証はありません。

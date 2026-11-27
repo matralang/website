@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node test/run.js",
+    "test:browser": "npm run build && node test/playground-browser.js",
     "dev": "npm run build && npm run serve",
     "build": "node src/build.mjs",
     "serve": "serve dist",
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.2",
     "esbuild": "0.28.2",
+    "playwright": "^1.65.1",
     "serve": "^14.2.5"
   }
 }

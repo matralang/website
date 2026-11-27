@@ -1,5 +1,6 @@
 import { evaluate, parse, staticValueToAST } from "@matra/core/browser-async"
 import { toHTML } from "@matra/html"
+import { validateSvgNodes } from "./svg.js"
 
 self.addEventListener("message", async event => {
   const source = event.data?.source
@@ -10,6 +11,7 @@ self.addEventListener("message", async event => {
 
   try {
     const ast = staticValueToAST(evaluate(await parse(source)))
+    validateSvgNodes(ast)
     self.postMessage({ type: "result", html: toHTML(ast) })
   } catch (error) {
     self.postMessage({

@@ -138,7 +138,7 @@ const homeJa = {
   ],
   noticeEyebrow: "開発状況",
   noticeTitle: "実装済みの経路と、実験版の契約。",
-  notice: "CLIとNode.js向けliterate APIは実験版です。buildは文書内のJavaScriptを実行するため、信頼するsourceだけを使ってください。PlaygroundはHTML限定、SVG・MathMLはCore/HTMLによる限定デモです。専用Graphics/Math APIや汎用sandboxを提供するものではありません。",
+  notice: "CLIとNode.js向けliterate APIは実験版です。buildは文書内のJavaScriptを実行するため、信頼するsourceだけを使ってください。PlaygroundはHTML mode限定で、SVGは要素・属性を限定して表示します。SVG・MathMLの作例はCore/HTMLによる限定デモです。専用Graphics/Math APIや汎用sandboxを提供するものではありません。",
   noticeLink: "/docs/",
   noticeLinkLabel: "導入手順と公開API契約",
 }
@@ -171,7 +171,7 @@ const homeEn = {
   ],
   noticeEyebrow: "Project status",
   noticeTitle: "Implemented paths and experimental contracts.",
-  notice: "The CLI and Node.js literate API are experimental. Builds execute document JavaScript, so use trusted source only. The Playground is HTML-only; SVG/MathML are focused Core/HTML demos. These do not provide dedicated Graphics/Math APIs or a general-purpose sandbox.",
+  notice: "The CLI and Node.js literate API are experimental. Builds execute document JavaScript, so use trusted source only. The Playground is HTML-only and previews a limited set of SVG elements and attributes; the SVG/MathML examples are focused Core/HTML demos. These do not provide dedicated Graphics/Math APIs or a general-purpose sandbox.",
   noticeLink: "/en/docs/",
   noticeLinkLabel: "Setup and public API contract",
 }
@@ -337,7 +337,7 @@ const playJa = {
     { href: "/examples/", label: "Node.jsの作例", className: "button secondary" },
     { href: "/docs/", label: "導入手順", className: "button secondary" },
   ],
-  releaseNote: "このPlaygroundはHTML modeのみ。SVG・MathMLの限定デモは作例ページにあります。専用Math API・JavaScript module importは対象外です。",
+  releaseNote: "このPlaygroundはHTML modeのみ。SVGは要素・属性を限定して表示します。MathMLの限定デモは作例ページにあります。専用Math API・JavaScript module importは対象外です。",
   sampleEyebrow: "HTML PLAYGROUND",
   sampleTitle: "Matraを編集して実行",
   sampleDescription: "実行は明示操作です。Workerを停止でき、出力はscriptとnetworkを無効にしたsandboxed iframeに表示します。",
@@ -362,7 +362,7 @@ const playJa = {
   cards: [
     { index: "01", title: "HTML文書", text: "現行Coreのparse・evaluate・document AST変換とHTML rendererを使用します。", links: [] },
     { index: "02", title: "Workerで停止", text: "同期loopも停止操作または10秒の期限でWorkerごと終了します。構文・実行エラーは画面に表示します。", links: [] },
-    { index: "03", title: "明示的な制限", text: "JavaScript、SVG、Math、copy/download、汎用sandboxは提供しません。previewはscriptとnetworkを制限します。", links: [{ href: `${spec}/release-v0.3.ja.md`, label: "v0.3計画 →" }] },
+    { index: "03", title: "明示的な制限", text: "SVGは許可された図形と属性のみ表示し、それ以外はエラーになります。JavaScript、Math、copy/download、汎用sandboxは提供しません。previewはscriptとnetworkを制限します。", links: [{ href: `${spec}/release-v0.3.ja.md`, label: "v0.3計画 →" }] },
   ],
   noticeEyebrow: "実験版の注意",
   noticeTitle: "信頼できないコードの安全な実行環境ではありません。",
@@ -382,7 +382,7 @@ const playEn = {
     { href: "/en/examples/", label: "Node.js examples", className: "button secondary" },
     { href: "/en/docs/", label: "Setup instructions", className: "button secondary" },
   ],
-  releaseNote: "HTML mode only. Focused SVG/MathML demos are on the examples page. Dedicated Math APIs and JavaScript module imports are out of scope.",
+  releaseNote: "HTML mode only. SVG preview supports a limited set of elements and attributes. A focused MathML demo is on the examples page. Dedicated Math APIs and JavaScript module imports are out of scope.",
   sampleEyebrow: "HTML PLAYGROUND",
   sampleTitle: "Edit and run Matra",
   sampleDescription: "Execution requires an explicit action. A Worker can be stopped, and output is shown in a sandboxed iframe with scripts and network access disabled.",
@@ -407,7 +407,7 @@ const playEn = {
   cards: [
     { index: "01", title: "HTML documents", text: "Uses the current Core parser, evaluator, document AST conversion, and HTML renderer.", links: [] },
     { index: "02", title: "Stop the Worker", text: "The Worker is terminated by the stop button or a 10-second deadline. Syntax and runtime errors are shown on the page.", links: [] },
-    { index: "03", title: "Explicit limitations", text: "JavaScript, SVG, Math, copy/download, and a general-purpose sandbox are not provided. The preview restricts scripts and network access.", links: [{ href: `${spec}/release-v0.3.md`, label: "v0.3 plan →" }] },
+    { index: "03", title: "Explicit limitations", text: "SVG preview accepts only allowed shapes and attributes; other SVG content is an error. JavaScript, Math, copy/download, and a general-purpose sandbox are not provided. The preview restricts scripts and network access.", links: [{ href: `${spec}/release-v0.3.md`, label: "v0.3 plan →" }] },
   ],
   noticeEyebrow: "Experimental",
   noticeTitle: "This is not a safe execution environment for untrusted code.",

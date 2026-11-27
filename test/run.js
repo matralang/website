@@ -6,6 +6,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import pages from "../src/content/pages.mjs"
 import "./demos.js"
+import "./playground-svg.js"
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const readPage = relativePath => readFile(path.join(root, "dist", relativePath), "utf8")
