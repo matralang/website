@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, rm } from "node:fs/promises"
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { extractMatraMarkdown, staticValueToAST } from "@matra/core"
 import { buildLiterate, runLiterate } from "@matra/core/experimental/literate"
@@ -7,6 +7,7 @@ import { generateSite } from "@matra/site-generation"
 import { build as buildBrowserAssets } from "esbuild"
 import { load as loadYaml } from "js-yaml"
 import pages from "./content/pages.mjs"
+import { renderChartDemos } from "./demos/charts.mjs"
 import { demoDefinitions, renderDemo } from "./demos/render.mjs"
 import previewPages from "./site-generation-preview/pages.mjs"
 
@@ -105,11 +106,22 @@ async function main() {
   })
 
   const generatedPages = await Promise.all(pages.map(async page => {
+    const chartDemos = page.chartDemosEnabled
+      ? renderChartDemos(page.chartCopy, page.lang)
+      : []
+    await Promise.all(chartDemos.map(demo =>
+      writeFile(path.join(assetsDir, demo.fileName), demo.svg),
+    ))
     const data = {
       ...page,
       canonicalUrl: `${canonicalBaseUrl}${page.route}`,
       playgroundEnabled: page.playgroundEnabled ?? false,
       demosEnabled: page.demosEnabled ?? false,
+      chartDemosEnabled: page.chartDemosEnabled ?? false,
+      chartDemos: chartDemos.map(({ svg, ...demo }) => ({
+        ...demo,
+        src: `/assets/${demo.fileName}`,
+      })),
       demos: page.demosEnabled ? await Promise.all(demoDefinitions.map(async definition => {
         const copy = page.demoCopy[definition.id]
         const values = Object.fromEntries(definition.controls.map(control => [control.name, control.value]))

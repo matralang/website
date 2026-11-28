@@ -116,7 +116,7 @@ try {
 
   const manifestPath = path.join(output, ".matra-site-manifest.json")
   const initialManifest = JSON.parse(await readFile(manifestPath, "utf8"))
-  assert.equal(initialManifest.files.length, 37)
+  assert.equal(initialManifest.files.length, 41)
   await writeFile(path.join(output, "unmanaged.txt"), "preserve")
 
   const extraAsset = path.join(project, "src", "assets", "obsolete.css")

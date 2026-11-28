@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node test/run.js",
-    "test:browser": "npm run build && node test/playground-browser.js",
+    "test:browser": "npm run build && node test/playground-browser.js && node test/demos-browser.js",
     "dev": "npm run build && npm run serve",
     "build": "node src/build.mjs",
     "serve": "serve dist",
@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@matra/core": "0.3.1",
+    "@matra/graphics": "0.2.1",
     "@matra/html": "0.3.1",
     "@matra/site-generation": "0.1.0",
     "js-yaml": "5.5.0"

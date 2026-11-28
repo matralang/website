@@ -205,6 +205,33 @@ main {
       }
     }
   }
+  if (content.chartDemosEnabled) {
+    section.showcase.demo-section(id="charts") {
+      div.shell {
+        div.section-heading {
+          p.eyebrow { "GRAPHICS API" }
+          h2 { content.chartDemosTitle }
+          p { content.chartDemosDescription }
+        }
+        p.playground-help { content.chartDemosScope }
+        div.showcase-grid {
+          ...for (demo in content.chartDemos) {
+            article.demo-card(data-chart=demo.id) {
+              h3 { demo.title }
+              p.playground-help { demo.description }
+              div.demo-preview {
+                img(src=demo.src alt=demo.title width=480 height=320) {}
+              }
+              details.demo-source {
+                summary { content.chartDemosSourceLabel }
+                pre { code { demo.source } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
   if (!content.specSections) {
     section.features {
       div.shell {

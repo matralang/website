@@ -92,6 +92,7 @@ function page(locale, route, languageRoute, copy) {
   return {
     ...local,
     playgroundEnabled: false,
+    chartDemosEnabled: false,
     sampleEnabled: true,
     specSections: null,
     specLegend: null,
@@ -138,7 +139,7 @@ const homeJa = {
   ],
   noticeEyebrow: "開発状況",
   noticeTitle: "実装済みの経路と、実験版の契約。",
-  notice: "CLIとNode.js向けliterate APIは実験版です。buildは文書内のJavaScriptを実行するため、信頼するsourceだけを使ってください。PlaygroundはHTML mode限定で、SVGは要素・属性を限定して表示します。SVG・MathMLの作例はCore/HTMLによる限定デモです。専用Graphics/Math APIや汎用sandboxを提供するものではありません。",
+  notice: "CLIとNode.js向けliterate APIは実験版です。buildは文書内のJavaScriptを実行するため、信頼するsourceだけを使ってください。PlaygroundはHTML mode限定で、SVGは要素・属性を限定して表示します。作例ではCore/HTMLのSVG・MathMLに加え、@matra/graphicsのチャートAPIを試せます。汎用sandboxは提供しません。",
   noticeLink: "/docs/",
   noticeLinkLabel: "導入手順と公開API契約",
 }
@@ -171,7 +172,7 @@ const homeEn = {
   ],
   noticeEyebrow: "Project status",
   noticeTitle: "Implemented paths and experimental contracts.",
-  notice: "The CLI and Node.js literate API are experimental. Builds execute document JavaScript, so use trusted source only. The Playground is HTML-only and previews a limited set of SVG elements and attributes; the SVG/MathML examples are focused Core/HTML demos. These do not provide dedicated Graphics/Math APIs or a general-purpose sandbox.",
+  notice: "The CLI and Node.js literate API are experimental. Builds execute document JavaScript, so use trusted source only. The Playground is HTML-only and previews a limited set of SVG elements and attributes. The examples include Core/HTML SVG and MathML demos plus charts from @matra/graphics. This is not a general-purpose sandbox.",
   noticeLink: "/en/docs/",
   noticeLinkLabel: "Setup and public API contract",
 }
@@ -234,13 +235,13 @@ const aboutEn = {
 
 const examplesJa = {
   title: "作例 — Matra",
-  description: "MatraからHTMLを生成する最小例と、操作できるSVG・MathMLの限定デモ。",
+  description: "MatraからHTMLを生成する最小例と、操作できるSVG・MathML、Graphics APIのチャート作例。",
   eyebrow: "作例",
   heading: "書いた文書が、HTMLになる。",
   intro: "Matraの入口、JavaScript値、HTML rendererをひとつの短い例で確認できます。掲載しているsourceはwebsite buildでも実行し、右側には実際のrenderer出力を表示しています。",
   actions: [
     { href: "/docs/#get-started", label: "自分の環境で試す", className: "button primary" },
-    { href: "/examples/#demos", label: "SVG・数式を操作する", className: "button secondary" },
+    { href: "/examples/#charts", label: "図・数式とグラフの作例を見る", className: "button secondary" },
     { href: "/spec/", label: "仕様を読む", className: "button secondary" },
   ],
   releaseNote: "サンプルはwebsite buildで実行されます。コードのJavaScript値を信頼できる環境でのみ実行してください。",
@@ -250,7 +251,7 @@ const examplesJa = {
   demosEnabled: true,
   demosTitle: "値を変えて、図と数式を見る。",
   demosDescription: "スライダーや入力欄を操作すると、固定のMatra文書を再実行し、表示とソースを更新します。",
-  demosScope: "Core/HTML v0.3.1の文書APIから、ブラウザ標準のSVG・MathMLを生成します。専用の@matra/graphics・@matra/math APIや数式の記号計算ではありません。任意コードの実行や外部module importは提供しません。",
+  demosScope: "SVG・MathMLはCore/HTML v0.3.1の文書APIから生成します。実行するMatraソースは固定の作例で、任意コードや外部module importには対応しません。",
   demosInitialStatus: "初期結果を表示しています。操作にはJavaScriptを有効にしてください。",
   demosSourceLabel: "実行したMatraソースを見る",
   demoCopy: {
@@ -265,11 +266,27 @@ const examplesJa = {
       labels: { a: "係数 a", x: "入力 x" },
     },
   },
+  chartDemosEnabled: true,
+  chartDemosTitle: "@matra/graphicsでグラフを作る。",
+  chartDemosDescription: "折れ線グラフと散布図をSVGへ変換する例です。ソースを開いて、APIの呼び出しを確認できます。",
+  chartDemosScope: "表示するSVGは@matra/graphics 0.2.1のAPIからwebsite build時に生成します。Playgroundで任意のJavaScriptを実行したり、moduleをimportしたりする機能ではありません。",
+  chartDemosSourceLabel: "グラフを生成したJavaScriptを見る",
+  chartCopy: {
+    axisLabels: { x: "標本", y: "値" },
+    "line-chart": {
+      title: "折れ線グラフ",
+      description: "5点のデータを入力順につないだlineChartの出力です。",
+    },
+    "scatter-plot": {
+      title: "散布図",
+      description: "6点の座標を円で表示したscatterPlotの出力です。",
+    },
+  },
   featuresEyebrow: "次に見るもの",
   featuresTitle: "境界を知ってから、広げる。",
   cards: [
     { index: "01", title: "HTML page", text: "Matraで文書構造を、JavaScriptでデータや関数を記述し、HTMLを生成します。", links: [{ href: "/docs/", label: "導入手順 →" }] },
-    { index: "02", title: "SVG・数式", text: "Core/HTMLで生成するSVG・MathMLの限定デモを操作できます。専用Graphics/Math APIとは別の経路です。", links: [{ href: "/examples/#demos", label: "デモを操作する →" }, { href: `${spec}/release-v0.3.ja.md`, label: "release計画 →" }] },
+    { index: "02", title: "SVG・数式・グラフ", text: "Core/HTMLのSVG・MathMLデモと、@matra/graphicsのチャートAPIを試せます。", links: [{ href: "/examples/#charts", label: "グラフ作例を見る →" }, { href: `${spec}/release-v0.3.ja.md`, label: "release計画 →" }] },
     { index: "03", title: "Webでの編集", text: "HTML限定のPlaygroundでMatra文書を編集・実行できます。Workerの停止と10秒timeoutに対応しています。", links: [{ href: "/play/", label: "Playgroundを試す →" }] },
   ],
   noticeEyebrow: "再現性",
@@ -281,13 +298,13 @@ const examplesJa = {
 
 const examplesEn = {
   title: "Examples — Matra",
-  description: "A runnable Matra-to-HTML example and interactive, focused SVG/MathML demos.",
+  description: "A runnable Matra-to-HTML example, interactive SVG and MathML demos, and Graphics API chart examples.",
   eyebrow: "EXAMPLES",
   heading: "Write a document. Get HTML.",
   intro: "See the Matra entry, JavaScript values, and HTML renderer in one short example. The website build executes this source and shows the actual renderer output beside it.",
   actions: [
     { href: "/en/docs/#get-started", label: "Run it locally", className: "button primary" },
-    { href: "/en/examples/#demos", label: "Try SVG and math", className: "button secondary" },
+    { href: "/en/examples/#charts", label: "View SVG, math, and chart examples", className: "button secondary" },
     { href: "/en/spec/", label: "Read the scope", className: "button secondary" },
   ],
   releaseNote: "The sample runs during the site build. Execute JavaScript values only in an environment you trust.",
@@ -295,9 +312,9 @@ const examplesEn = {
   sampleTitle: "Generate an HTML document from JavaScript values and a function",
   sampleDescription: "The setup page explains how to reproduce this example with Node.js.",
   demosEnabled: true,
-  demosTitle: "Change a value. See the picture and equation.",
+  demosTitle: "Change a value. See shapes and equations.",
   demosDescription: "Sliders and inputs re-run fixed Matra documents, updating both the preview and source.",
-  demosScope: "The Core/HTML v0.3.1 document APIs generate browser-native SVG and MathML. These are not the dedicated @matra/graphics or @matra/math APIs, nor symbolic computation. Arbitrary code execution and external module imports are not provided.",
+  demosScope: "SVG and MathML are generated by the Core/HTML v0.3.1 document APIs. Only fixed Matra examples run; arbitrary code and external module imports are not supported.",
   demosInitialStatus: "Showing the initial result. Enable JavaScript to use the controls.",
   demosSourceLabel: "View the executed Matra source",
   demoCopy: {
@@ -312,11 +329,27 @@ const examplesEn = {
       labels: { a: "Coefficient a", x: "Input x" },
     },
   },
+  chartDemosEnabled: true,
+  chartDemosTitle: "Create charts with @matra/graphics.",
+  chartDemosDescription: "See line and scatter charts rendered as SVG. Open the source to inspect each API call.",
+  chartDemosScope: "The SVG output is generated at website build time with @matra/graphics 0.2.1. This does not execute arbitrary JavaScript or import modules in the Playground.",
+  chartDemosSourceLabel: "View the JavaScript that creates this chart",
+  chartCopy: {
+    axisLabels: { x: "Sample", y: "Value" },
+    "line-chart": {
+      title: "Line chart",
+      description: "Output from lineChart connecting five points in input order.",
+    },
+    "scatter-plot": {
+      title: "Scatter plot",
+      description: "Output from scatterPlot drawing six coordinate points as circles.",
+    },
+  },
   featuresEyebrow: "Explore next",
   featuresTitle: "Know the boundary before extending it.",
   cards: [
     { index: "01", title: "HTML page", text: "Describe document structure in Matra, data and functions in JavaScript, and generate HTML.", links: [{ href: "/en/docs/", label: "Setup instructions →" }] },
-    { index: "02", title: "SVG and math", text: "Try focused SVG/MathML demos generated with Core/HTML. This is a separate path from the dedicated Graphics/Math APIs.", links: [{ href: "/en/examples/#demos", label: "Try the demos →" }, { href: `${spec}/release-v0.3.md`, label: "Release plan →" }] },
+    { index: "02", title: "SVG, math, and charts", text: "Try the Core/HTML SVG and MathML demos and the @matra/graphics chart API.", links: [{ href: "/en/examples/#charts", label: "View chart examples →" }, { href: `${spec}/release-v0.3.md`, label: "Release plan →" }] },
     { index: "03", title: "Editing in a browser", text: "Edit and run Matra documents in the HTML-only Playground, with Worker termination and a 10-second timeout.", links: [{ href: "/en/play/", label: "Try the Playground →" }] },
   ],
   noticeEyebrow: "Reproducibility",
@@ -536,25 +569,27 @@ const packageCards = (locale) => locale === "ja"
       { index: "02", title: "@matra/cli", text: "新規projectの作成、build、ローカルpreview向けの実験版CLIです。", code: `${cliInstall}\nmatra init hello\ncd hello && matra dev`, links: [{ href: cliRelease, label: "npm package →" }] },
       { index: "03", title: "@matra/site-generation", text: "Matra template・共通layout・page dataからsiteを生成します。このwebsiteの各routeもこのpackageで出力します。APIとversionは暫定です。", code: 'await generateSite({ root, output: "dist", pages })', links: [{ href: `${github}/tree/develop/packages/site-generation`, label: "Site generation source →" }] },
       { index: "04", title: "@matra/html", text: "文書ASTをHTMLへ変換し、文字列・属性のescapeとbase pathに対応します。このwebsiteはsite-generationを通じて利用します。", code: "const html = toHTML(documentAST)", links: [{ href: `${github}/tree/develop/packages/html`, label: "HTML source →" }] },
-      { index: "05", title: "別domain package", text: "Graphics・Math・Compute Engineは個別の検証対象です。公開状態や完成度を一括して扱いません。", links: [{ href: `${spec}/release-v0.3.ja.md`, label: "優先度と範囲 →" }] },
+      { index: "05", title: "@matra/graphics", text: "折れ線・散布図をSVG ASTとして生成するpackageです。このwebsiteの作例ページでも利用しています。", code: 'import { lineChart, toSVG } from "@matra/graphics";\nconst svg = toSVG(lineChart(points, { title: "Trend" }));', links: [{ href: "https://www.npmjs.com/package/@matra/graphics/v/0.2.1", label: "npm package →" }, { href: `${github}/tree/develop/packages/graphics`, label: "Graphics source →" }] },
+      { index: "06", title: "その他のdomain package", text: "Math・Compute Engineは個別の検証対象です。公開状態や完成度を一括して扱いません。", links: [{ href: `${spec}/release-v0.3.ja.md`, label: "優先度と範囲 →" }] },
     ]
   : [
       { index: "01", title: "@matra/core", text: "Provides grammar, evaluation, document AST, browser APIs, and the experimental literate API. This site uses the literate API to evaluate Matra documents.", code: 'const value = await runLiterate(await buildLiterate(source))', links: [{ href: `${github}/tree/develop/packages/core`, label: "Core source →" }] },
       { index: "02", title: "@matra/cli", text: "An experimental CLI for creating, building, and locally previewing starter projects.", code: `${cliInstall}\nmatra init hello\ncd hello && matra dev`, links: [{ href: cliRelease, label: "npm package →" }] },
       { index: "03", title: "@matra/site-generation", text: "Generates a site from Matra templates, shared layouts, and page data. This package generates every route on this website. Its API and version are provisional.", code: 'await generateSite({ root, output: "dist", pages })', links: [{ href: `${github}/tree/develop/packages/site-generation`, label: "Site generation source →" }] },
       { index: "04", title: "@matra/html", text: "Renders document AST to HTML with text/attribute escaping and base-path support. This website uses it through site-generation.", code: "const html = toHTML(documentAST)", links: [{ href: `${github}/tree/develop/packages/html`, label: "HTML source →" }] },
-      { index: "05", title: "Other domain packages", text: "Graphics, Math, and Compute Engine have separate verification scopes; publication and completeness are assessed separately.", links: [{ href: `${spec}/release-v0.3.md`, label: "Priorities and scope →" }] },
+      { index: "05", title: "@matra/graphics", text: "Generates SVG ASTs for line and scatter charts. This website uses it to build the chart examples.", code: 'import { lineChart, toSVG } from "@matra/graphics";\nconst svg = toSVG(lineChart(points, { title: "Trend" }));', links: [{ href: "https://www.npmjs.com/package/@matra/graphics/v/0.2.1", label: "npm package →" }, { href: `${github}/tree/develop/packages/graphics`, label: "Graphics source →" }] },
+      { index: "06", title: "Other domain packages", text: "Math and Compute Engine have separate verification scopes; publication and completeness are assessed separately.", links: [{ href: `${spec}/release-v0.3.md`, label: "Priorities and scope →" }] },
     ]
 
 const packagesCopy = (locale) => locale === "ja"
   ? {
       title: "Packages — Matra",
-      description: "MatraのCore・CLI・HTML・site-generation packagesと、暫定的な利用例。",
+      description: "MatraのCore・CLI・HTML・Graphics・site-generation packagesと、暫定的な利用例。",
       eyebrow: "PACKAGES",
       heading: "公開packageと検証範囲。",
-      intro: "このwebsiteのページ本体はMatra templateとpage dataで構成し、@matra/coreで評価、@matra/site-generationで全routeを生成、@matra/htmlでHTML化します。@matra/cliは新規projectの作成・build・previewに使います。下の例は暫定APIを含むため、各packageのversionとrelease記録を確認してください。",
+      intro: "このwebsiteのページ本体はMatra templateとpage dataで構成し、@matra/coreで評価、@matra/site-generationで全routeを生成、@matra/htmlでHTML化します。@matra/cliは新規projectの作成・build・previewに、@matra/graphicsは折れ線・散布図の生成に使います。下の例は暫定APIを含むため、各packageのversionとrelease記録を確認してください。",
       actions: [{ href: "/docs/", label: "導入する", className: "button primary" }, { href: `${github}/tree/develop/packages`, label: "全packageを見る", className: "button secondary" }],
-      releaseNote: "Core 0.3.1 / HTML 0.3.1 / CLI 0.3.2 / site-generation 0.1.0。互換性・APIは暫定です。",
+      releaseNote: "Core 0.3.1 / HTML 0.3.1 / Graphics 0.2.1 / CLI 0.3.2 / site-generation 0.1.0。互換性・APIは暫定です。",
       sampleEyebrow: "検証対象",
       sampleTitle: "websiteのbuildを再現する依存",
       sampleDescription: "各packageの役割と、最小限の利用例を確認できます。",
@@ -569,12 +604,12 @@ const packagesCopy = (locale) => locale === "ja"
     }
   : {
       title: "Packages — Matra",
-      description: "Matra Core, CLI, HTML, and site-generation packages with provisional usage examples.",
+      description: "Matra Core, CLI, HTML, Graphics, and site-generation packages with provisional usage examples.",
       eyebrow: "PACKAGES",
       heading: "Published packages and verification scope.",
-      intro: "This website's page bodies are Matra templates composed with page data, evaluated by @matra/core, generated across routes by @matra/site-generation, and rendered as HTML by @matra/html. The @matra/cli creates, builds, and previews starter projects. The examples below include provisional APIs; check each package's version and release notes.",
+      intro: "This website's page bodies are Matra templates composed with page data, evaluated by @matra/core, generated across routes by @matra/site-generation, and rendered as HTML by @matra/html. The @matra/cli creates, builds, and previews starter projects, while @matra/graphics generates line and scatter charts. The examples below include provisional APIs; check each package's version and release notes.",
       actions: [{ href: "/en/docs/", label: "Get started", className: "button primary" }, { href: `${github}/tree/develop/packages`, label: "Browse all packages", className: "button secondary" }],
-      releaseNote: "Examples use Core 0.3.1, HTML 0.3.1, CLI 0.3.2, and site-generation 0.1.0; compatibility and APIs are provisional.",
+      releaseNote: "Examples use Core 0.3.1, HTML 0.3.1, Graphics 0.2.1, CLI 0.3.2, and site-generation 0.1.0; compatibility and APIs are provisional.",
       sampleEyebrow: "Verification target",
       sampleTitle: "Dependencies used by the website build",
       sampleDescription: "Review each package's role and a minimal usage example.",

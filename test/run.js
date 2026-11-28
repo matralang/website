@@ -135,6 +135,7 @@ assert.ok(generatedChunkSources.some(source => /import\(["'][^"']*javascript-blo
 assert.deepEqual(manifest, {
   version: 1,
   files: [...expectedPages, "assets/app.css", "assets/demos.js", "assets/playground.js", "assets/playground-worker.js",
+    "assets/en-line-chart.svg", "assets/en-scatter-plot.svg", "assets/ja-line-chart.svg", "assets/ja-scatter-plot.svg",
     "assets/brand/logo-horizontal.svg", "assets/brand/logo-mark.svg", "assets/brand/logo-stacked.svg",
     "assets/brand/og-image.png", ...generatedChunks].sort(),
 })
@@ -260,10 +261,17 @@ for (const page of [examples, englishExamples]) {
   assert.match(page, /id="demo-math-x"[^>]*min="-10" max="10" step="0.5" value="3" disabled/)
   assert.match(page, /data-demo-source/)
   assert.match(page, /@matra\/graphics/)
-  assert.match(page, /@matra\/math/)
 }
-assert.match(examples, /専用の@matra/)
-assert.match(englishExamples, /not the dedicated/)
+assert.match(examples, /id="charts"/)
+assert.match(englishExamples, /id="charts"/)
+for (const page of [examples, englishExamples]) {
+  assert.match(page, /data-chart="line-chart"/)
+  assert.match(page, /data-chart="scatter-plot"/)
+  assert.match(page, /<img src="\/assets\/(?:ja|en)-line-chart\.svg"/)
+  assert.match(page, /<img src="\/assets\/(?:ja|en)-scatter-plot\.svg"/)
+}
+assert.match(examples, /@matra\/graphics 0\.2\.1/)
+assert.match(englishExamples, /@matra\/graphics 0\.2\.1/)
 assert.doesNotMatch(index, /assets\/demos\.js/)
 assert.doesNotMatch(play, /assets\/demos\.js/)
 assert.doesNotMatch(demosClient, /node:(fs|path|url)/)
@@ -348,6 +356,8 @@ for (const locale of ["", "en/"]) {
   assert.match(packages, /@matra\/cli/)
   assert.match(packages, /@matra\/site-generation/)
   assert.match(packages, /@matra\/html/)
+  assert.match(packages, /@matra\/graphics/)
+  assert.match(packages, /Graphics 0\.2\.1/)
   assert.match(packages, /CLI 0\.3\.2/)
   assert.match(packages, /site-generation 0\.1\.0/)
   assert.match(packages, /provisional|暫定/)
@@ -382,6 +392,10 @@ const originalHash = createHash("sha256").update(index).digest("hex")
 const playgroundClientHash = createHash("sha256").update(playgroundClient).digest("hex")
 const playgroundWorkerHash = createHash("sha256").update(playgroundWorker).digest("hex")
 const demosClientHash = createHash("sha256").update(demosClient).digest("hex")
+const chartAssetHashes = new Map(await Promise.all(
+  ["assets/en-line-chart.svg", "assets/en-scatter-plot.svg", "assets/ja-line-chart.svg", "assets/ja-scatter-plot.svg"]
+    .map(async file => [file, createHash("sha256").update(await readPage(file)).digest("hex")]),
+))
 const pageHashes = new Map(await Promise.all(
   (await htmlFiles(path.join(root, "dist"))).map(async file => [
     file,
@@ -392,6 +406,9 @@ build()
 assert.deepEqual((await htmlFiles(path.join(root, "dist"))).sort(), [...pageHashes.keys()].sort())
 for (const [file, hash] of pageHashes) {
   assert.equal(createHash("sha256").update(await readFile(file)).digest("hex"), hash, file)
+}
+for (const [file, hash] of chartAssetHashes) {
+  assert.equal(createHash("sha256").update(await readPage(file)).digest("hex"), hash, file)
 }
 assert.equal(
   createHash("sha256").update(await readPage("index.html")).digest("hex"),
